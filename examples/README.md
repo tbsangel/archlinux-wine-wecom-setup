@@ -25,7 +25,7 @@
 
 | 素材 | 来源和获取方式 | 本项目验证版本 |
 |---|---|---|
-| 企业微信 Windows 安装器 | [企业微信官方客户端下载入口](https://work.weixin.qq.com/#indexDownload)；使用当前正常使用版本并核对 [SHA256](../materials/versions.json) | 5.0.12.6018 |
+| 企业微信 Windows 安装器 | [腾讯安装器下载命令和 SHA-256 校验方法](../install-from-scratch.md#下载并校验-windows-安装器) | 5.0.12.6018 |
 | 腾讯配套 x64 CEF | 企业微信客户端自行下载的 Web 组件；从已取得该版本的客户端组件目录或已有已验证环境中提取，详见下方步骤 | 5.0.79.5483 / Chromium 129.0.6668.101 |
 | VC14、UCRT、D3DCompiler | [Winetricks 上游配方](https://github.com/Winetricks/winetricks/blob/master/src/winetricks)从微软来源获取；执行 `vcrun2022 ucrtbase2019 d3dcompiler_47` | 选择原因见[运行库说明](../materials/winetricks.md#cef-运行库配置) |
 | x86 RichEdit | `winetricks riched30` 获取微软安装包并安装；不要按 DLL 名选择 `riched20` | 5.30.23.1200 |

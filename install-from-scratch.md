@@ -20,10 +20,26 @@ KDE Wayland 下的托盘菜单与悬浮提示坐标修正另需 `kscreen-doctor`
 
 | 材料 | 本机已验证位置 | 需要留存的内容 |
 |---|---|---|
-| 安装程序 | `/home/<user>/Works/Download/WeCom_5.0.12.6018.exe` | 完整 EXE；SHA256 见 `materials/versions.json` |
+| 安装程序 | `/home/<user>/Works/Download/WeCom_5.0.12.6018.exe` | 完整 EXE，见[下载与校验步骤](#下载并校验-windows-安装器) |
 | x64 CEF | 从匹配的腾讯客户端组件或已验证环境提取，按[本地准备步骤](examples/README.md#在本地准备-cef-示例素材)生成 | 30 个清单文件，第 5 节用 winetricks 提供另 11 个运行库，不只替换 `libcef.dll` |
 | x86 RichEdit | 第 7 节通过 `winetricks riched30` 安装 | Microsoft 5.30.23.1200；不需要事先下载单独 DLL |
 | 4 个中文字体 | Adobe 官方 Source Han Sans / Serif CN OTF，获取链接见[字体说明](materials/winetricks.md#字体安装) | Regular/Bold 共 4 个；西文字体在第 6 节用 winetricks 安装 |
+
+### 下载并校验 Windows 安装器
+
+在仓库根目录执行以下命令，从腾讯下载本页对应的企业微信 5.0.12.6018 安装器。校验脚本会把文件的 SHA-256 与 [versions.json](materials/versions.json) 中的记录比对，输出 `PASS: installer SHA256.` 后再继续。
+
+```bash
+mkdir -p assets &&
+  curl --fail --location --retry 3 --remove-on-error \
+    --output assets/WeCom_5.0.12.6018.exe \
+    https://dldir1.qq.com/wework/work_weixin/WeCom_5.0.12.6018.exe &&
+  python3 scripts/verify-materials.py --only installer --installer assets/WeCom_5.0.12.6018.exe
+```
+
+如果已经下载了安装器，只需运行最后一条校验命令，将 `--installer` 的参数换成实际路径。
+
+### 整理并检查安装材料
 
 CEF 是企业微信自行下载的腾讯组件；本项目只提供获取说明和本地打包工具，不上传第三方二进制。精简归档按原厂商清单保留 30 个文件，不修改二进制；安装时再应用页对齐。RichEdit 和字体采用下述组件组合，选择原因见[运行库说明](materials/winetricks.md#cef-运行库配置)。安装完成后，运行只依赖目标 prefix 内的文件。
 
@@ -78,6 +94,8 @@ export WECOM_BACKUP="$WECOM_PREFIX/setup-backups"
 mkdir -- "$WECOM_BACKUP"
 wecom_winpath() { /usr/bin/winepath -w "$1"; }
 ```
+
+首次执行 `wineboot --init` 时，如果 Wine 找不到用于支持 Windows .NET 应用的 Wine Mono，可能弹出「Wine Mono 安装器」。如果出现提示，点击「安装」，等待下载、安装和 prefix 初始化完成，终端返回后再继续。该步骤以当前用户运行。
 
 `winemenubuilder.exe=d` 禁用 Wine 自动生成桌面菜单，使用第 10 节的专用启动入口以加载完整配置。
 
